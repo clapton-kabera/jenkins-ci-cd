@@ -1,0 +1,22 @@
+groups:
+  - name: flask-app
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(flask_http_request_total{job="flask-app",status=~"5.."}[1m]))
+            /
+          sum(rate(flask_http_request_total{job="flask-app"}[1m])) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "5xx error rate above 5%"
+          description: "Error ratio is {{ $value | humanizePercentage }}"
+
+      - alert: AppDown
+        expr: up{job="flask-app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Flask app is not being scraped"
