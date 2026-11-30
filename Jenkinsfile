@@ -85,8 +85,8 @@ pipeline {
     }
     cleanup {
       sh '''
-        sudo docker rmi $IMAGE:$BUILD_NUMBER $IMAGE:latest || true
-        sudo docker image prune -f
+        docker rmi $IMAGE:$BUILD_NUMBER $IMAGE:latest || true
+        docker image prune -f
       '''
       deleteDir()
     }

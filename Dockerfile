@@ -10,7 +10,7 @@ WORKDIR /app
 COPY requirements.txt .
 
 # copy the entrypoint.sh that sets up the multiprocess dir for prometheus and gunicorn
-COPY entrypoint.sh /usr/local/bin
+COPY entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 # install the required packages with pip. No cache to keep the image small
