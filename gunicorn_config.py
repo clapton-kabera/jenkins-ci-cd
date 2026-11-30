@@ -1,4 +1,4 @@
-from prometheus_flask_exporter import GunicornPrometheusMetrics
+from prometheus_flask_exporter.multiprocess import GunicornPrometheusMetrics
 
 def when_ready(server):
   GunicornPrometheusMetrics.start_http_server_when_ready(5005)
