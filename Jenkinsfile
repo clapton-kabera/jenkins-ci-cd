@@ -66,7 +66,7 @@ pipeline {
       steps {
         sshagent(credentials: ['ec2_ssh']) {
           sh '''
-            SSH="ssh -o StrictHostKeyChecking=accept-new ec2-user@$EC2_HOST"
+            SSH="ssh -o StrictHostKeyChecking=accept-new ec2-user@$EC2_HOST sudo"
             $SSH "docker pull $IMAGE:$BUILD_NUMBER"
             $SSH "docker rm -f flask-app || true"
             $SSH "docker run -e APP_VERSION=$BUILD_NUMBER -d --name flask-app --restart unless-stopped -p 80:5000 $IMAGE:$BUILD_NUMBER"
@@ -85,8 +85,8 @@ pipeline {
     }
     cleanup {
       sh '''
-        docker rmi $IMAGE:$BUILD_NUMBER $IMAGE:latest || true
-        docker image prune -f
+        sudo docker rmi $IMAGE:$BUILD_NUMBER $IMAGE:latest || true
+        sudo docker image prune -f
       '''
       deleteDir()
     }
