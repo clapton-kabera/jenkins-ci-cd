@@ -20,6 +20,10 @@ USER appuser
 
 EXPOSE 5000
 
-ENTRYPOINT ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "app:app"]
+# set up the necessary directories and env variables for prometheus to work with gunicorn.
+ENTRYPOINT ["rm", "-rf", "/tmp/prom_multiproc"]
+ENTRYPOINT ["mkdir", "-p", "/tmp/prom_multiproc"]
+ENV PROMETHEUS_MULTIPROC_DIR=/tmp/prom_multiproc
+ENTRYPOINT ["gunicorn", "-c", "gunicorn_config.py", "--bind", "0.0.0.0:5000", "--workers", "4", "app:app"]
 
 

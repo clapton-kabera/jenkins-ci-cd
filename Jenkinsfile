@@ -9,7 +9,7 @@ pipeline {
 
   environment {
     IMAGE = 'kaberagclap/flask-app'
-    EC2_HOST = '3.209.28.120'
+    EC2_HOST = '54.85.74.45'
   }
 
   triggers {

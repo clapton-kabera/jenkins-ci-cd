@@ -2,8 +2,10 @@
 import os
 
 from flask import Flask, jsonify, request
+from prometheus_flask_exporter.multiprocess import GunicornPrometheusMetrics
 
 app = Flask(__name__)
+metrics = GunicornPrometheusMetrics(app)
 
 # Set at deploy time (e.g. docker run -e APP_VERSION=$BUILD_NUMBER) so you can
 # see in the browser exactly which build is running. Defaults to "dev".
